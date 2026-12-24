@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sicílie — historie a zajímavosti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ee;--card:#ffffff;--text:#2c2016;--muted:#7a6a58;
+  --accent:#b5451b;--gold:#c8962a;
+  --sidebar-bg:#0a1f18;--sidebar-text:#d4e8e0;
+  --border:#e0d5c8;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1510;--card:#241e17;--text:#ede5db;--muted:#a09080;--border:#3a3028;
+}}
+[data-theme="dark"]{--bg:#1a1510;--card:#241e17;--text:#ede5db;--muted:#a09080;--border:#3a3028;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;}
+
+#sidebar{width:240px;min-width:240px;background:var(--sidebar-bg);color:var(--sidebar-text);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;}
+.sidebar-logo{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sidebar-logo h1{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:#fff;line-height:1.2;}
+.sidebar-logo p{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:4px;}
+.sidebar-nav{padding:10px 0 24px;}
+.nav-group{font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.4);padding:14px 20px 4px;}
+.nav-link{display:block;padding:8px 20px;color:var(--sidebar-text);text-decoration:none;font-size:.8rem;border-left:3px solid transparent;transition:background .15s;}
+.nav-link:hover{background:rgba(255,255,255,.06);}
+.nav-link.active{background:rgba(255,255,255,.1);border-left-color:var(--gold);color:#fff;}
+.nav-back{color:#aaddcc;font-weight:500;}
+
+#content{flex:1;max-width:880px;padding:40px 36px 80px;}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;line-height:1.1;}
+.page-sub{color:var(--muted);margin:8px 0 28px;font-size:.95rem;line-height:1.6;}
+
+.mobile-nav{display:none;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:18px;}
+.mobile-nav a{white-space:nowrap;font-size:.78rem;padding:6px 12px;border:1px solid var(--border);border-radius:16px;color:var(--text);text-decoration:none;background:var(--card);}
+
+.region{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;margin:44px 0 6px;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:6px;}
+.region small{font-family:'DM Sans',sans-serif;font-size:.72rem;color:var(--muted);font-weight:400;margin-left:8px;}
+
+.timeline{display:grid;gap:0;margin:10px 0 8px;border-left:2px solid var(--gold);padding-left:18px;}
+.tl{padding:6px 0 10px;position:relative;font-size:.88rem;line-height:1.55;}
+.tl::before{content:"";position:absolute;left:-25px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--gold);}
+.tl b{color:var(--accent);}
+
+.place{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:20px 0;overflow:hidden;scroll-margin-top:16px;}
+.place img.hero{width:100%;height:220px;object-fit:cover;display:block;background:var(--border);}
+.place-body{padding:20px 22px 22px;}
+.place-day{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:500;}
+.place h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;line-height:1.15;margin:2px 0 4px;}
+.place .tagline{color:var(--muted);font-size:.88rem;margin-bottom:14px;}
+.place h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--accent);margin:16px 0 6px;}
+.place p{font-size:.92rem;line-height:1.72;margin-bottom:10px;}
+.place ul{padding-left:18px;font-size:.9rem;line-height:1.65;}
+.place li{margin-bottom:5px;}
+.tipbox{margin-top:14px;border-left:3px solid var(--gold);background:var(--bg);padding:10px 14px;border-radius:6px;font-size:.85rem;line-height:1.6;}
+.tipbox b{color:var(--gold);}
+.foot{margin-top:40px;font-size:.78rem;color:var(--muted);line-height:1.6;}
+
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+img.loading{animation:shimmer 1.4s linear infinite;background:linear-gradient(90deg,var(--border) 25%,var(--bg) 50%,var(--border) 75%);background-size:400px 100%;}
+
+@media(max-width:760px){
+  #sidebar{display:none;}
+  #content{padding:22px 16px 60px;}
+  .mobile-nav{display:flex;}
+  .page-title{font-size:2.1rem;}
+  .place img.hero{height:170px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <h1>Historie &amp; zajímavosti</h1>
+    <p>Místa na trase Giardini Naxos → Cefalù → Trapani</p>
+  </div>
+  <div class="sidebar-nav" id="nav"></div>
+</nav>
+
+<main id="content">
+  <div class="page-title">Sicílie — příběhy míst</div>
+  <div class="page-sub">Krátká historie, zajímavosti a tipy ke každému místu z itineráře. Čísla dnů odpovídají průvodci po trase. <a href="sicilie-sever.html" style="color:var(--accent)">← Zpět na itinerář</a></div>
+  <div class="mobile-nav" id="mnav"></div>
+  <div id="root"></div>
+  <div class="foot">Letopočty a čísla jsou zaokrouhlená a zdroje se v detailech liší (zvlášť u výšek, počtu míst v divadlech a u legend). Před cestou si případně ověřte otevírací doby a vstupné.</div>
+</main>
+
+<script>
+const INTRO = {
+  title: "Sicílie v kostce",
+  timeline: [
+    ["před 8. stol. př. n. l.", "Ostrov obývají <b>Sikani, Sikelové a Elymové</b> — podle Sikelů dostala Sicílie své jméno."],
+    ["8.–5. stol. př. n. l.", "Na východě zakládají <b>Řekové</b> kolonie (Naxos 734 př. n. l., pak Syrakusy), na západě sídlí <b>Féničané</b> a později Kartágo. Dlouhá řecko-punská válka o ostrov."],
+    ["241 př. n. l.", "Po první punské válce se Sicílie stává první <b>římskou provincií</b> a obilnicí Říma."],
+    ["827–1091", "Dobývání <b>Araby</b> (Palermo padlo 831). Vznikají zavlažované zahrady, citrusy, cukrová třtina, nové názvy. Palermo je hlavním městem emirátu."],
+    ["1061–1194", "<b>Normané</b> (Roger I. a Roger II.) vytvářejí Sicilské království. Typický je arabsko-normansko-byzantský styl: mozaiky, klenby, arabské ornamenty."],
+    ["1194–1266", "<b>Štaufové</b>, zejména Fridrich II. — učenec a „úžas světa“ (stupor mundi), který vládl z Palerma."],
+    ["1266–1860", "Vlády <b>Anjouovců</b> (do povstání Sicilské nešpory 1282), pak <b>Aragonců, Španělů a Bourbonů</b>. Rozmach baroka po zemětřesení roku 1693 na jihovýchodě."],
+    ["1860", "<b>Garibaldi</b> se s Tisícovkou vyloďuje v Marsale; Sicílie se přidává ke sjednocující se Itálii."],
+    ["1946", "Sicílie získává status <b>autonomní oblasti</b>."]
+  ]
+};
+
+const REGIONS = [
+ {name:"Východ", sub:"Giardini Naxos · Taormina · Etna", places:[
+  {id:"naxos", title:"Giardini Naxos", day:"Den 1–2 · základna", wp:["Giardini Naxos"],
+   tag:"Místo, kde začala řecká Sicílie",
+   hist:[
+    "Dnešní plážové městečko stojí na místě <b>Naxu</b>, první řecké kolonie na Sicílii. Podle antického historika Thúkydida ji roku <b>734 př. n. l.</b> založili osadníci z Chalkidy na ostrově Euboia (spolu s lidmi z ostrova Naxos). Lodě přistály na lávovém výběžku, dnešním Capo Schisò, a kolonisté tu postavili oltář Apollóna Archégéta — „vůdce kolonistů“. Podle něj se pak do Sicílie plavili další Řekové.",
+    "Město bylo bohaté a mělo vlastní mince, ale v roce <b>403 př. n. l.</b> ho dobyl a zničil syrakuský tyran Dionysios I. Obyvatelé byli rozptýleni a sikelští obyvatelé se posléze usadili na vrchu Monte Tauro nad zálivem. Na hřebeni nad zálivem pak vyrostla Taormina."
+   ],
+   facts:[
+    "Archeologický park Naxos s kusy městských hradeb a pecí na keramiku leží na mysu Capo Schisò, jen několik minut od pobřeží.",
+    "V Giardini Naxos je dlouhé písčité pobřeží a promenáda — v prosinci poklidná a bez turistů, na rozdíl od horní Taorminy.",
+    "Z pláže je výhled na zasněženou Etnu a v prosinci i na svítící Taorminu na skále."
+   ],
+   tip:"Při večerní procházce po promenádě se podívejte na Taorminu — osvětlená nad zálivem je jedním z nejhezčích pohledů celé trasy."},
+  {id:"taormina", title:"Taormina", day:"Den 2", wp:["Taormina"],
+   tag:"Řecké divadlo, rytíři Grand Tour a Etna na obzoru",
+   hist:[
+    "Řecké <b>Tauromenion</b> vzniklo kolem roku <b>358 př. n. l.</b>, když se vyhnaní obyvatelé Naxu usadili na vrchu Monte Tauro. Stalo se spojencem Říma a zůstalo důležitým městem po celou antiku. Muslimové je roku 902 zničili a dlouho vládli; Normané si město podrobili v 11. století.",
+    "Největší slávu má <b>Teatro Greco</b>. Vzniklo ve 3. století př. n. l. a Římané ho ve 2. století n. l. přestavěli do cihel; má asi 109 m v průměru (po syrakuském je největší na Sicílii) a vešlo se do něj zhruba pět tisíc diváků. Přímo za jevištěm je Etna a moře — řecká scéna s nejlepším výhledem.",
+    "V 18. a 19. století z Taorminy udělala „zastávku Grand Tour“ romantická společnost: <b>Goethe</b> sem zavítal roku 1787, později sem jezdili umělci a spisovatelé; <b>D. H. Lawrence</b> tu bydlel v letech 1920–22. Fotograf <b>Wilhelm von Gloeden</b> tu v dobách kolem roku 1900 fotografoval slavné aktové a pastorální snímky. Od 50. let sem vozí hvězdy filmový festival."
+   ],
+   facts:[
+    "Barokní kašna na Piazza Duomo je zakončena <b>ženským kentaurem</b> — symbolem města.",
+    "Kostel San Giuseppe, Palazzo Corvaja (gotika s arabskými vlivy) a hodinová věž u Porta Messina patří k nejfotografovanějším místům na Corso Umberto.",
+    "Hotel San Domenico Palace, bývalý dominikánský klášter, se proslavil seriálem Bílý lotos (2. řada).",
+    "V létě Teatro Greco hostí koncerty a filmové projekce, v prosinci je tu klid a nejlepší světlo na fotky."
+   ],
+   tip:"Teatro Greco navštivte hned po otevření a pak ještě jednou při západu slunce na Piazza IX Aprile — Etna mění barvy."},
+  {id:"isola", title:"Isola Bella", day:"Den 2", wp:["Isola Bella (Taormina)","Isola Bella Taormina"],
+   tag:"Ostrůvek „Perla Ionského moře“",
+   hist:[
+    "Skalnatý ostrůvek těsně u Mazzarò si roku <b>1890</b> koupila Angličanka <b>Florence Trevelyan</b>, která se v Taormině usadila. Postavila na něm malý dům pro hosty a rozbila zahradu. Dnes je ostrov chráněnou přírodní rezervací (WWF); úzká písčitá šíje ho za klidného moře spojuje s pevninou."
+   ],
+   facts:[
+    "Florence Trevelyan věnovala Taormině také <b>Villa Comunale</b> (Trevelyanova zahrada) s tropickými rostlinami a vyhlídkovou terasou — stojí za návštěvu.",
+    "V rezervaci je bohatý podmořský život; v zimě se tu nikdo nekoupe, ale na focení je ostrov skvělý."
+   ],
+   tip:"Isola Bella je cestou zpět z Taorminy do Giardini Naxos podél pobřeží — rovinatá a příjemná procházka."},
+  {id:"castelmola", title:"Castelmola", day:"Den 2 (odpoledne)", wp:["Castelmola"],
+   tag:"Vesnice na skále nad Taorminou",
+   hist:[
+    "Vesnička leží ve výšce asi 500 m na skalnatém hřebeni pod zříceninou středověkého hradu. Podle jedné výkladové tradice dostala jméno z latinského <b>mola</b> — „mlýnský kámen“, k čemuž se skála opravdu podobá. Už v antice tu stála akropole a později normanská pevnost, která chránila přístupy k Taormině."
+   ],
+   facts:[
+    "Vyhlášený je <b>Bar Turrisi</b> s neobvyklou výzdobou a místní <b>mandlové víno</b> (vino alla mandorla).",
+    "Z hřebene je při dobrém počasí vidět celé východní pobřeží, Etnu a Kalábrii.",
+    "Žije tu jen asi tisíc obyvatel, takže je to protipól přeplněného Corsa Umberto."
+   ],
+   tip:"Vyjeďte nahoru před západem slunce a zůstaňte na večerní světla Taorminy dole pod vámi."},
+  {id:"etna", title:"Etna", day:"Den 3", wp:["Mount Etna"],
+   tag:"Nejvyšší aktivní sopka Evropy",
+   hist:[
+    "Etna měří kolem <b>3 300 m</b> (výška se po erupcích mění) a je jednou z nejaktivnějších sopek světa. Od roku <b>2013</b> je na seznamu UNESCO. Řekové ji nazývali <b>Aitna</b> („planoucí“), Arabové dodali <i>džabal</i> — „hora“, z čehož vzniklo sicilské <b>Mongibello</b>.",
+    "V mýtech byla Etna kovárnou boha Héfaista, kde pracovali Kyklópové, a pod ní měl být uvězněn obr Týfón. Filozof Empedoklés z Akragantu měl podle legendy skočit do kráteru, aby ho lidé považovali za boha.",
+    "Nejničivější historická erupce přišla v roce <b>1669</b>: láva zničila několik vesnic, dorazila až k Catanii a částečně zaplnila přístav."
+   ],
+   facts:[
+    "Úrodná sopečná půda je ideální pro vinice, pistáciové háje (Bronte) a citrusy.",
+    "U Rifugio Sapienza stojí vyhaslé boční krátery Monti Silvestri, které jsou oblíbeným cílem krátkých procházek.",
+    "Etna je téměř neustále aktivní; přístup k vrcholovým kráterům řídí úřady podle aktuální aktivity, a proto se výlety vždy plánují podle aktuální situace."
+   ],
+   tip:"Vezměte si teplé oblečení, čepici a pevné boty. Nahoře fouká i za slunečného dne a teplota klesá o několik stupňů na každých 1 000 m."}
+ ]},
+ {name:"Sever", sub:"Cefalù · Madonie · Monreale · Palermo", places:[
+  {id:"cefalu", title:"Cefalù", day:"Den 3–6 · základna", wp:["Cefalù"],
+   tag:"Normanská katedrála pod skalou",
+   hist:[
+    "Řecké jméno <b>Kephaloidion</b> pochází ze slova <i>kephalé</i> — hlava, podle skalního ostrohu La Rocca, který se nad městem tyčí do výšky asi 270 m. Na jeho vrcholu stojí zbytky megalitické stavby, kterou lidé nazývají <b>Dianin chrám</b>, a na svazích hradby a pevnost.",
+    "Katedrálu začal stavět roku <b>1131</b> normanský král <b>Roger II.</b>. Podle legendy slíbil, že kostel postaví, když přežije bouři na moři. Skutečným důvodem byla spíš politika: Roger chtěl mít vlastní pohřebiště a ukázat sílu nového království. Apsidu zdobí monumentální mozaika <b>Krista Pantokratora</b> z roku 1148 — považuje se za jednu z nejkrásnějších byzantských mozaik na Západě.",
+    "Cefalù spolu s Palermem a Monreale tvoří od roku <b>2015</b> UNESCO památku „Arabsko-normanské Palermo a katedrály v Cefalù a Monreale“."
+   ],
+   facts:[
+    "Středověké <b>lavatoio</b> (městské prádelny) jsou dodnes napájené říčkou Cefalino, která ústí v moři.",
+    "Některé scény filmu <i>Cinema Paradiso</i> byly natáčeny právě tady.",
+    "Na lavezzo pláži přímo ve městě můžete v zimě jen chodit — voda ale bývá kolem 15 °C."
+   ],
+   tip:"Katedrálu navštivte ráno; pak vystoupejte na La Roccu (cca 30 min) a vrátíte se k obědu."},
+  {id:"madonie", title:"Madonie", day:"Den 6", wp:["Madonie"],
+   tag:"Hory za Cefalù, kde roste vzácná sicilská jedle",
+   hist:[
+    "Madonie jsou jedno z nejvyšších pohoří severní Sicílie; od roku <b>1989</b> je z velké části přírodním parkem o rozloze asi 40 000 ha. Nejvyšší vrchol <b>Pizzo Carbonara</b> měří přes 1 900 m a je po Etně druhým nejvyšším bodem ostrova.",
+    "Středověké horské městečka jako <b>Castelbuono</b> (hrad rodu Ventimigliů ze 14. stol.) a <b>Petralia Soprana</b> (asi 1 150 m, patří k „nejkrásnějším vesnicím Itálie“) žijí z pastevectví, sýrů a z <b>manny</b> — sladké šťávy sbírané z jasanů."
+   ],
+   facts:[
+    "V parku roste <b>Abies nebrodensis</b>, endemická sicilská jedle, která dnes přežívá jen v několika desítkách dospělých stromů.",
+    "Na jaře se tu vaří <i>pecorino</i>, <i>provola</i> a hlavně <i>ricotta</i> — zastavte se v kterékoli horské vesnici na oběd.",
+    "V zimě bývá nahoře sníh a v Piano Battaglia lze potkat běžkaře."
+   ],
+   tip:"Pokud je počasí špatné, dejte přednost pobřežní silnici SS113 a Madonie nahraďte zastávkou v Castelbuonu."},
+  {id:"monreale", title:"Monreale", day:"Den 5", wp:["Monreale Cathedral","Monreale"],
+   tag:"Zlatá katedrála nad Palermem",
+   hist:[
+    "Katedrálu nechal od roku <b>1174</b> stavět normanský král <b>Vilém II. Dobrý</b>. Legenda vypráví, že se mu ve snu zjevila Panna Marie a ukázala mu skrytý poklad, z něhož měl zaplatit stavbu. Politický důvod je prozaičtější: Vilém chtěl konkurovat mocnému palermskému arcibiskupovi a mít vlastní církevní centrum.",
+    "Vnitřek pokrývá přibližně <b>6 300 m²</b> zlatých mozaik s výjevy ze Starého a Nového zákona — jeden z největších mozaikových cyklů středověku. Dílo vytvořili byzantští mistři spolu se sicilskými řemeslníky. V apsidě dominuje obří Kristus Pantokrator."
+   ],
+   facts:[
+    "Klášterní ambit má <b>228 párových sloupků</b>, z nichž každý je jiný — některé zdobí mozaiky.",
+    "Na střechu katedrály vede schodiště (za zvláštní vstupné) a nabízí výhled na Palermo a záliv.",
+    "Katedrála je pohřebištěm Viléma I. a Viléma II."
+   ],
+   tip:"Přijďte při otevření; v poledne bývá uvnitř tlačenice autobusových zájezdů."},
+  {id:"palermo", title:"Palermo", day:"Den 5", wp:["Palermo"],
+   tag:"Město tří kultur a pouličního jídla",
+   hist:[
+    "Féničané ho založili v 8. století př. n. l. a nazvali <b>Ziz</b> („květ“); Řekové ho přejmenovali na <b>Panormos</b> — „celý přístav“. Po Římanech a Byzantincích ho roku <b>831</b> dobyli Arabové, kteří z něj udělali hlavní město emirátu. Cestovatelé té doby psali o stovkách mešit, zahradách a trzích; arabskou tradici dodnes nese trh <b>Ballarò</b>.",
+    "Roku <b>1130</b> se tu <b>Roger II.</b> nechal korunovat sicilským králem. Normanské Palermo bylo jedním z nejbohatších a nejkosmopolitnějších měst Evropy: <b>Cappella Palatina</b> (vysvěcena 1140) spojuje byzantské mozaiky, latinskou liturgii a arabský dřevěný strop s muqarnasy. Později tu sídlil <b>Fridrich II.</b>, vzdělaný císař se svým dvorem učenců a básníků."
+   ],
+   facts:[
+    "Křižovatka <b>Quattro Canti</b> (17. století) rozděluje starou čtvrť na čtyři městské obvody.",
+    "<b>Teatro Massimo</b> (otevřeno 1897) patří k největším operním domům v Evropě; v jeho schodech se natáčel závěr <i>Kmotra III</i>.",
+    "Katedrála ukrývá hrobky normanských a štaufských panovníků včetně Fridricha II.",
+    "<b>Kapucínské katakomby</b> uchovávají tisíce mumifikovaných těl; pro děti bývá prohlídka silným zážitkem.",
+    "Pouliční jídlo: <i>pane e panelle</i>, <i>arancine</i> (v Palermu ženského rodu), <i>sfincione</i>, <i>panino con la milza</i>."
+   ],
+   tip:"Parkujte u nádraží nebo ve veřejných garážích a po centru chodíte pěšky; ZTL je přísně hlídaná kamerami."}
+ ]},
+ {name:"Západ", sub:"Trapani · Erice · Marsala · Segesta", places:[
+  {id:"trapani", title:"Trapani", day:"Den 6–8 · základna", wp:["Trapani"],
+   tag:"Město soli, korálů a tuňáka",
+   hist:[
+    "Řecké jméno <b>Drepanon</b> znamená „srp“ — podle tvaru kosy, na které město leží. Původně byl Trapani přístavem elymského Eryxu (dnešní Erice) a později strategickou kartáginskou základnou. U Trapani se roku <b>249 př. n. l.</b> odehrála bitva u Drepana a v blízkosti Egadských ostrovů roku <b>241 př. n. l.</b> římské loďstvo definitivně porazilo Kartágo a ukončilo první punskou válku.",
+    "Bohatství přinášela <b>sůl</b>, lov <b>tuňáků</b> (tonnara) a od 16. století i <b>korálové řezby</b> — trapanští řemeslníci patřili k nejlepším v Evropě."
+   ],
+   facts:[
+    "Na Velký pátek se tu koná <b>Processione dei Misteri</b>: dvacet soch nesou členové městských cechů zhruba 24 hodin ulicemi.",
+    "Kuchyně: <i>pesto trapanese</i> (mandle, rajčata, bazalka), <i>busiate</i> a <i>cous cous di pesce</i> — rybí kuskus s arabskými kořeny.",
+    "Z přístavu jezdí lodě na <b>Egadské ostrovy</b> (Favignana, Levanzo, Marettimo)."
+   ],
+   tip:"Večer se projděte po Via Torrearsa a přístavním nábřeží — při Silvestru bývá centrum plné lidí."},
+  {id:"erice", title:"Erice", day:"Den 7", wp:["Erice"],
+   tag:"Středověké městečko v oblacích",
+   hist:[
+    "Elymové zde založili <b>Eryx</b> a postavili svatyni bohyně plodnosti, kterou Féničané ztotožnili s Astarté, Řekové s Afroditou a Římané s Venuší. Chrám <b>Venus Erycina</b> byl slavný po celém Středomoří. Na jeho základech stojí dnes normanský <b>Castello di Venere</b> z 12.–13. století.",
+    "Ve středověku se město jmenovalo <b>Monte San Giuliano</b>; původní název Erice mu byl vrácen až roku <b>1934</b>."
+   ],
+   facts:[
+    "Dlážděné uličky, dvory a kostely (např. Chiesa Matrice ze 14. století) chodí turisté většinou jen v létě; v zimě bývá často mlha, což dodává městu mystickou atmosféru.",
+    "Cukrárna <b>Maria Grammatico</b> je proslulá mandlovými koláčky <i>genovesi</i> a marcipánem.",
+    "Mezinárodní centrum vědecké kultury Ettore Majorana v Erice pořádá fyzikální workshopy."
+   ],
+   tip:"Nahoru jezdí lanovka z Trapani (zkontrolujte provoz); autem je to serpentinami asi 14 km."},
+  {id:"saline", title:"Solné pánve a Mozia", day:"Den 7", wp:["Saline di Trapani","Trapani salt pans"],
+   tag:"Růžová krajina mezi Trapani a Marsalou",
+   hist:[
+    "Sůl se zde získává už od dob <b>Féničanů</b>, kteří na ostrůvku <b>Mozia</b> (Motya) postavili obchodní město. To roku <b>397 př. n. l.</b> zničil Dionysios I. z Syrakus; Féničané pak založili nedaleký <b>Lilybaeum</b> (dnešní Marsala).",
+    "Pánve jsou dnes chráněné rezervace. Větrné mlýny kdysi poháněly čerpadla a mlely sůl. Sůl z Trapani je nositelem označení IGP."
+   ],
+   facts:[
+    "V zimě tu bývají vidět plameňáci a další vodní ptáci.",
+    "Z ostrova Mozia pochází slavná mramorová socha <b>Giovinetto di Mozia</b> (mladík ve splývavém rouchu).",
+    "Při západu slunce jsou pánve růžové a oranžové — jedno z nejkrásnějších míst na focení."
+   ],
+   tip:"Zastavte se v Museo del Sale a u některého větrného mlýna u silnice Via del Sale."},
+  {id:"marsala", title:"Marsala", day:"Den 7", wp:["Marsala"],
+   tag:"Víno, Garibaldi a punská loď",
+   hist:[
+    "Punský <b>Lilybaeum</b> (založený po zničení Mozie) byl mocnou pevností. Arabové ho přejmenovali na <b>Marsa Allah</b> — „boží přístav“, z čehož vzniklo dnešní jméno.",
+    "Roku <b>1773</b> začal anglický obchodník <b>John Woodhouse</b> vyvážet místní víno ošetřené alkoholem, aby přežilo cestu lodí. Později se přidali Ingham a <b>Florio</b>; z <b>Marsaly</b> se stalo oblíbené víno britského loďstva — s legendou, že ho měl rád admirál Nelson.",
+    "Dne <b>11. května 1860</b> zde přistál <b>Giuseppe Garibaldi</b> se svou Tisícovkou (I Mille) a začal tak tažení, které vedlo ke sjednocení Itálie."
+   ],
+   facts:[
+    "V muzeu Baglio Anselmi je vystavena <b>punská loď</b> ze 3. století př. n. l., vyzvednutá z moře roku 1971.",
+    "Ochutnávky v sklepích Florio nebo Pellegrino lze objednat i v zimě.",
+    "Marsala má několik druhů — suchou (secco) i sladkou (dolce)."
+   ],
+   tip:"Pokud budete řídit, ochutnávku si dejte až po návratu do Trapani, nebo vezměte řidiče bez alkoholu."},
+  {id:"segesta", title:"Segesta", day:"Den 8", wp:["Segesta"],
+   tag:"Nedokončený řecký chrám v krajině",
+   hist:[
+    "Segesta byla město <b>Elymů</b> — lid, který podle legendy pocházel z trojských uprchlíků. Dlouho soupeřila s řeckým Selinuntem; roku 415 př. n. l. ji hájili Athéňané, jejichž výprava skončila katastrofou u Syrakus.",
+    "Slavný <b>dórský chrám</b> (kolem 430 př. n. l.) nebyl nikdy dokončen: sloupy nejsou kanelované, chybí střecha i cella. Přesto je jedním z nejlépe dochovaných řeckých chrámů vůbec. Výš na svahu Monte Barbaro stojí <b>řecké divadlo</b> ze 3. století př. n. l. s výhledem na záliv Castellammare."
+   ],
+   facts:[
+    "Chrám stojí osamoceně na kopci mimo vlastní osídlení města.",
+    "V létě se v divadle konají představení Segesta Teatro Festival.",
+    "Segesta leží téměř přesně na silnici z Trapani do Palerma a zastávka zabere 30–45 minut."
+   ],
+   tip:"Ráno 1. ledna tu bude pravděpodobně mlha a klid — ideální podmínky na poslední fotku výletu."}
+ ]}
+];
+
+const nav=document.getElementById("nav"), mnav=document.getElementById("mnav"), root=document.getElementById("root");
+let n='<a class="nav-link nav-back" href="sicilie-sever.html">← Zpět na itinerář</a><a class="nav-link" href="#intro">Sicílie v kostce</a>', m='<a href="#intro">Sicílie v kostce</a>';
+let h=`<section id="intro"><div class="region">${INTRO.title}</div><div class="timeline">${INTRO.timeline.map(t=>`<div class="tl"><b>${t[0]}</b> — ${t[1]}</div>`).join("")}</div></section>`;
+REGIONS.forEach(r=>{
+  n+=`<div class="nav-group">${r.name}</div>`+r.places.map(p=>`<a class="nav-link" href="#${p.id}" data-id="${p.id}">${p.title}</a>`).join("");
+  m+=r.places.map(p=>`<a href="#${p.id}">${p.title}</a>`).join("");
+  h+=`<div class="region">${r.name}<small>${r.sub}</small></div>`;
+  r.places.forEach(p=>{
+    h+=`<article class="place" id="${p.id}">
+      <img class="hero loading" alt="${p.title}" data-q='${JSON.stringify(p.wp)}'>
+      <div class="place-body">
+        <div class="place-day">${p.day}</div>
+        <h3>${p.title}</h3>
+        <div class="tagline">${p.tag}</div>
+        <h4>Historie</h4>${p.hist.map(x=>`<p>${x}</p>`).join("")}
+        <h4>Zajímavosti</h4><ul>${p.facts.map(x=>`<li>${x}</li>`).join("")}</ul>
+        <div class="tipbox"><b>Tip:</b> ${p.tip}</div>
+      </div></article>`;
+  });
+});
+nav.innerHTML=n; mnav.innerHTML=m; root.innerHTML=h;
+
+// aktivní položka v menu podle scrollu
+const links=[...document.querySelectorAll(".nav-link[data-id]")];
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle("active",l.dataset.id===e.target.id)); } });},{rootMargin:"-20% 0px -70% 0px"});
+  document.querySelectorAll(".place").forEach(el=>io.observe(el));
+}
+
+// fotky z Wikipedie / Commons (hledají se za běhu)
+async function wikiImage(title){
+  try{
+    const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title.replace(/ /g,"_")));
+    if(r.ok){const j=await r.json(); const u=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);
+      if(u) return u.replace(/\/(\d+)px-/,"/900px-");}
+  }catch(e){}
+  try{
+    const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=1&gsrsearch="+encodeURIComponent(title)+"&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*");
+    const j=await r.json(); const pg=j.query&&Object.values(j.query.pages)[0];
+    if(pg&&pg.imageinfo) return pg.imageinfo[0].thumburl||pg.imageinfo[0].url;
+  }catch(e){}
+  return null;
+}
+(async()=>{
+  const used=new Set();
+  for(const img of document.querySelectorAll("img.hero")){
+    const titles=JSON.parse(img.dataset.q); let url=null;
+    for(const t of titles){ const u=await wikiImage(t); if(u&&!used.has(u)){url=u;break;} }
+    if(url){ used.add(url); img.onload=()=>img.classList.remove("loading"); img.onerror=()=>img.remove(); img.src=url; }
+    else img.remove();
+  }
+})();
+</script>
+</body>
+</html>
