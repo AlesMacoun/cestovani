@@ -1107,6 +1107,9 @@ function addBase(map){
     {url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",o:{maxZoom:19,attribution:"Tiles © Esri"}},
     {url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",o:{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}},
   ];
+  // Na webu (https, GitHub Pages) funguje OSM správně (posílá se Referer) a nepotřebuje klíč → je první.
+  // Soubor otevřený z disku (file://) OSM odmítne, tam jdou první CARTO/Esri.
+  if(location.protocol==="http:"||location.protocol==="https:"){ PROVIDERS.unshift(PROVIDERS.pop()); }
   let ok=false, idx=0, layer=null, errs=0;
   function next(){
     if(layer){ map.removeLayer(layer); layer=null; }
